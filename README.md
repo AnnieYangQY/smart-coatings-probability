@@ -1,6 +1,22 @@
+<div align="center">
+
 # Smart Coatings: Probability Estimation
 
+**Estimating specification success from process variables and high-dimensional scan data.**
+
+`PCA · Covariance features · Logistic regression`
+
+[Method](#method) · [Results](#results-and-selection) · [Usage](#usage)
+
+</div>
+
+---
+
 Predict the probability that a coating specimen meets its specification from six process variables and 2,042 nondestructive scan measurements. This project selects a PCA and covariance-based quadratic feature model (B1), evaluated with binary log loss; lower is better.
+
+![Workflow from process variables and scan data to predicted probabilities](model-workflow.svg)
+
+<p align="center"><sub>High-dimensional measurements → compact factors → probability estimates</sub></p>
 
 ## Method
 
@@ -15,6 +31,10 @@ The 12,000 synthetic labelled examples were divided into a 9,600-row development
 | Full-feature logistic regression | 0.6068 | 0.732 |
 | PCA plus logistic regression | 0.6072 | 0.731 |
 | B1: PCA, quadratic covariance directions, logistic regression | **0.3677** | **0.915** |
+
+![Comparison of cross-validation log loss for three methods](model-comparison.svg)
+
+<p align="center"><sub>Five-fold development results on synthetic challenge data · lower log loss is better</sub></p>
 
 The B1 holdout log loss was 0.3500 versus 0.5890 for the full-feature baseline. The holdout was used to choose regularization, so it is not an independent final estimate. Feature and model choices were also informed by development results. A calibrated model and a blend had very small apparent gains with insufficient independent validation; they are not the selected model here. The original challenge's private leaderboard score is unknown.
 
